@@ -19,7 +19,7 @@ uploaded_file = st.file_uploader("Upload BOM Excel file", type=["xlsx","xls"])
 
 if uploaded_file:
 
-    df = pd.read_excel(uploaded_file)
+    df = pd.read_excel(uploaded_file, engine="openpyxl")
 
     st.subheader("Preview of uploaded data")
     st.dataframe(df.head())
